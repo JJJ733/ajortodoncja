@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Ortodoncja</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top-bar">Numer kontaktowy: 53 53 52 52 5</div>
+<header id="header">
+
+    <div id="baner">
+        <div class="logo-line">
+            <img src="zdjecia/IMG1.png" alt="Logo AJ" class="logo-aj" />
+            <div class="logo-text">
+                <h1> ortodoncja</h1>
+                <h2>lekarz stomatolog specjalista ortodonta Anna Jurkowska</h2>
+            </div>
+        </div>
+    </div>
+<nav>
+        <button data-target="oferta">Oferta</button>
+        <button data-target="dojazd">Dojazd</button>
+        <button data-target="kontakt">Kontakt</button>
+    </nav>
+</header>
+
+
+<main>
+    <section id="oferta">
+        <div class="image-wrapper rotating-captions">
+            <img src="zdjecia/unit.jpg" alt="Unit">
+            <div class="caption-slide">Najnowocześniejsze metody leczenia</div>
+            <div class="caption-slide">Doświadczenie</div>
+            <div class="caption-slide">Pasja</div>
+            <div class="caption-slide">Poznaj ofertę i umów się na wizytę</div>
+            <div class ="hero-buttons">
+                <a href="oferta.html" class="hero-btn">Menu</a>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="dojazd">
+        <div class="image-card">
+            <img src="zdjecia/budynek.jpg" alt="Budynek">
+            <div class="hero-buttons">
+                <a href="dojazd.html" class="hero-btn">Jak dojadę?</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt">
+        <div class="image-card">
+            <img src="zdjecia/poczekalnia.jpg" alt="Poczekalnia">
+            <div class="hero-buttons">
+                <a href="kontakt.html" class="hero-btn">Kontakt</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>&copy; AJ ortodoncja 📞 53 53 52 52 5</footer>
+
+<script>
+    const header = document.getElementById('header');
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        if (currentScrollY > lastScrollY && currentScrollY > 100) {
+            header.classList.add('hide');
+        } else {
+            header.classList.remove('hide');
+        }
+        lastScrollY = currentScrollY;
+    });
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const target = document.getElementById(btn.getAttribute('data-target'));
+            if (target) window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
+        });
+    });
+</script>
+
+<script>
+    const captions = document.querySelectorAll('.caption-slide');
+    let index = 0;
+
+    function rotateCaptions() {
+        captions.forEach(c => c.classList.remove('active'));
+        captions[index].classList.add('active');
+        index = (index + 1) % captions.length;
+    }
+
+    rotateCaptions();
+    setInterval(rotateCaptions, 3000); // every 3s
+</script>
+
+</body>
+</html>

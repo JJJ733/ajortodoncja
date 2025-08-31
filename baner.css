@@ -1,0 +1,29 @@
+/*kontener AJ*/
+body {
+    margin: 0;
+    height: 100vh; /* Wysokość na całą wysokość widocznego okna */
+    display: flex;
+    justify-content: center;  /* Wyśrodkowanie poziome */
+    align-items: center;      /* Wyśrodkowanie pionowe */
+    text-align: center;       /* Wyśrodkowanie tekstu w poziomie */
+}
+.image-container {
+    display: flex;
+    justify-content: center;  /* Wyśrodkowanie poziome */
+    align-items: center;      /* Wyśrodkowanie pionowe */
+    height: 100px;            /* Wysokość kontenera */
+    border: 1px solid #ccc;  /* Opcjonalnie, dla widoczności kontenera */
+}
+
+.image {
+    width: 300px; /* Zmniejszenie szerokości obrazka */
+    height: auto; /* Utrzymanie proporcji obrazka */
+    margin-right: 10px; /* Odstęp między obrazkiem a napisem */
+    align-items: center;
+
+}
+
+.text {
+    font-size: 18px;
+    color: #333; /* Kolor tekstu */
+}

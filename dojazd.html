@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Ortodoncja</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top-bar">Numer kontaktowy: 53 53 52 52 5</div>
+<header id="header">
+
+    <div id="baner">
+        <div class="logo-line">
+            <img src="zdjecia/IMG1.png" alt="Logo AJ" class="logo-aj" />
+            <div class="logo-text">
+                <h1> ortodoncja</h1>
+                <h2>lekarz stomatolog specjalista ortodonta Anna Jurkowska</h2>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+
+<main>
+    <div id="container">
+        <div id="tresc">
+            <p>Kliknij, aby wyznaczyć trasę do gabinetu z Twojej aktualnej lokalizacji:</p>
+            <a class="btn btn-primary" target="_blank"
+               href="https://www.google.com/maps/dir//Wojciechowska+5c,+Lublin/">
+                Prowadź mnie do celu
+            </a>
+
+            <h3 style="margin-top: 24px;">Zobacz lokalizację na mapie:</h3>
+            <div class="map-embed" aria-label="Mapa dojazdu">
+                <iframe loading="lazy" allowfullscreen
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2450.502235396172!2d22.5124478!3d51.2479543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x472259c8c632027d%3A0xe9d21a5514800853!2sWojciechowska%205c%2FU6%2C%20Lublin!5e0!3m2!1spl!2spl!4v1721399999999">
+                </iframe>
+            </div>
+        </div>
+        <div class="home-btn-container">
+            <a href="index.html" class="btn-home">Home</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div id="stopka">
+        <p>&copy; AJ ortodoncja <span class="phone-icon">📞</span> 53 53 52 52 5</p>
+    </div>
+</footer>
+
+<script>
+    let lastScroll = 0;
+    const header = document.querySelector("header");
+    window.addEventListener("scroll", () => {
+        const y = window.pageYOffset;
+        if (y > lastScroll && y > 80) header.classList.add("hide");
+        else header.classList.remove("hide");
+        lastScroll = y;
+    });
+</script>
+</body>
+</html>
